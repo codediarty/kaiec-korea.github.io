@@ -6,6 +6,14 @@
     <description>한국AI윤리위원회의 캠페인, 활동 소식, AI 윤리 이슈</description>
     <language>ko</language>
     <item>
+      <title>신규 공식 파트너 카피휴먼(CopyHuman): 제출 전 AI 점검 습관, AI 작성률 검사부터 AI 휴머나이징까지</title>
+      <link>https://kaiec.kr/news/2026-12-01-official-partner-copyhuman/</link>
+      <guid>https://kaiec.kr/news/2026-12-01-official-partner-copyhuman/</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공지</category>
+      <description>한국AI윤리위원회가 한국어 AI 작성률 검사 · AI 휴머나이징 서비스 카피휴먼(CopyHuman)을 새 공식 협력 파트너로 맞습니다. AI를 활용해 작성한 문서를 제출 전에 스스로 점검하는 습관과, 카피휴먼의 무료 AI 작성률 검사 · AI 휴머나이징 · 논문 AI 검사를 함께 정리했습니다.</description>
+    </item>
+    <item>
       <title>AI를 바르게, 나를 안전하게: 시립금천여자단기청소년쉼터 청소년들과 함께한 AI 윤리 교육</title>
       <link>https://kaiec.kr/news/2026-11-26-geumcheon-youth-shelter-ai-ethics/</link>
       <guid>https://kaiec.kr/news/2026-11-26-geumcheon-youth-shelter-ai-ethics/</guid>
@@ -156,14 +164,6 @@
       <pubDate>Tue, 18 Aug 2026 09:00:00 +0900</pubDate>
       <category>칼럼</category>
       <description>AI 검사기는 어떻게 사람 글과 AI 글을 구별할까요? 퍼플렉시티, 버스티니스 등 탐지의 핵심 원리를 비전공자도 이해할 수 있게 풀었습니다. 원리를 알면 제출 전에 무엇을 확인해야 하는지도 보입니다.</description>
-    </item>
-    <item>
-      <title>한국AI윤리위원회 공식 홈페이지를 열었습니다</title>
-      <link>https://kaiec.kr/news/2026-08-17-website-open/</link>
-      <guid>https://kaiec.kr/news/2026-08-17-website-open/</guid>
-      <pubDate>Mon, 17 Aug 2026 09:00:00 +0900</pubDate>
-      <category>공지</category>
-      <description>위원회의 활동과 주요사업, AI 윤리 캠페인위원 제도, 강의·교육 신청, 제휴 현황을 안내하는 공식 홈페이지를 개설했습니다.</description>
     </item>
   </channel>
 </rss>
