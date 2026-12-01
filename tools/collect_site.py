@@ -45,9 +45,22 @@ def auto_photos_in_use():
     return keep
 
 
+def ended_codes():
+    """2026.12.01 사용자 '위촉해제한사람들은 위원명단에서 지워버려 안보이게': 위촉 해제(종료)된 위원 코드(assets/auto/status.json 의 ended).
+    이 위원들의 명함 그림(assets/mail/card/코드.jpg)은 배포하지 않음. 어느 페이지가 아직 그 그림을 쓰면 그대로 둠(주소 확인이 멈추지 않게)"""
+    try:
+        import json
+        j = json.load(open(os.path.join(ROOT, "assets", "auto", "status.json"), encoding="utf-8"))
+        return {str(c) for c in (j.get("ended") or []) if re.match(r"^[A-Z]{2,4}\d{4}$", str(c))}
+    except Exception:
+        return set()
+
+
 def collect(out):
     files = []
     auto_keep = auto_photos_in_use()
+    ended = ended_codes()
+    ended_cards = []
     # 1) 페이지(HTML)
     for dirpath, dirnames, filenames in os.walk(ROOT):
         rel = os.path.relpath(dirpath, ROOT)
@@ -70,7 +83,16 @@ def collect(out):
                 continue
             if fn.startswith("auto-") and os.path.basename(dirpath) == "members" and fn not in auto_keep:
                 continue
+            if ended and fn.endswith(".jpg") and fn[:-4] in ended and os.path.relpath(dirpath, ROOT).replace(os.sep, "/") == "assets/mail/card":
+                ended_cards.append(os.path.relpath(os.path.join(dirpath, fn), ROOT))
+                continue
             files.append(os.path.relpath(os.path.join(dirpath, fn), ROOT))
+    if ended_cards:   # 페이지가 아직 쓰는 그림이면 배포에 남김
+        pages = [open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read() for f in files if f.endswith(".html")]
+        for c in ended_cards:
+            key = "mail/card/" + os.path.basename(c)
+            if any(key in t for t in pages):
+                files.append(c)
     # 3) 루트 파일
     for fn in ROOT_FILES:
         if os.path.isfile(os.path.join(ROOT, fn)):

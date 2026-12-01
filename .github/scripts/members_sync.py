@@ -8,6 +8,7 @@ kaiec.kr/join/ 에서 1분 등록으로 위촉된 위원을 위원 활동 시스
 을 고칩니다. 2026.10.05(1.8.0)부터 함께
   - assets/auto/status.json           : 위원 상태(GET ?action=status 에서 시각만 뺀 것). skkc.co.kr 주문서 '추천 윤리위원' 카드가 끝난 · 숨긴 위원을 거름
   - assets/auto/partners.json         : 공식파트너 확인 데이터(GET ?action=partners.export). 확인 페이지 /partner/verify/ · 배지 · 명단의 공식파트너 목록
+2026.12.01부터 위촉 해제(종료)된 위원(상태의 ended)은 명단 · 공유 주소에서 뺍니다(사용자 '위촉해제한사람들은 위원명단에서 지워버려 안보이게', 운영 시트 기록은 그대로).
 파일은 지우지 않습니다(운영자 컴퓨터 저장소와 합칠 때 지우기가 막힘). 명단에서 빠진 사진은 tools/collect_site.py 가 배포에서 뺍니다.
 바뀐 게 있으면 GITHUB_OUTPUT 에 changed=true. 서버 응답이 이상하면(갑자기 절반 넘게 줄어듦 등) 아무것도 바꾸지 않습니다."""
 import base64, io, json, os, re, sys, time, urllib.request
@@ -127,6 +128,31 @@ GONE_PAGE = ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="UTF-8">\n<me
              '<script>location.replace("/members/");</script>\n</head><body><p><a href="/members/">위원 명단으로 이동</a></p></body></html>\n')
 
 
+_ST = {}
+
+
+def status_once():
+    """2026.12.01 GET ?action=status 를 한 번만 받음(명단 거름 · 상태 파일에 함께 씀). 받지 못하면 None"""
+    if "j" not in _ST:
+        try:
+            _ST["j"] = fetch("status")
+        except SystemExit as e:
+            print("! 상태를 받지 못함:", e)
+            _ST["j"] = None
+    return _ST["j"]
+
+
+def ended_codes():
+    """위촉 해제(종료) · 삭제된 위원 코드(상태의 ended). 서버가 잠깐 늦으면 지난번 상태 파일(assets/auto/status.json)로"""
+    st = status_once()
+    if not isinstance(st, dict) or not isinstance(st.get("ended"), list):
+        try:
+            st = json.load(open(os.path.join(ROOT, "assets", "auto", "status.json"), encoding="utf-8"))
+        except Exception:
+            return set()
+    return {str(c) for c in (st.get("ended") or []) if CODE_RE.match(str(c))}
+
+
 PARTNER_ID_RE = re.compile(r"^KP[0-9A-Z]{6,10}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -134,7 +160,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 def extras():
     """상태 · 공식파트너 파일(받지 못하면 그 파일만 그대로 둠). 시각(at)은 빼고 써서 내용이 같으면 커밋하지 않음"""
     try:
-        st = fetch("status")
+        st = status_once()
         if isinstance(st, dict) and isinstance(st.get("m"), dict):
             m = {}
             for c, v in st["m"].items():
@@ -177,11 +203,12 @@ def main():
             old = json.loads(t[t.index("["):t.rindex("]") + 1])
         except Exception:
             old = []
+    ended = ended_codes()   # 2026.12.01 위촉 해제(종료)된 위원은 명단에서 뺌
     ms, seen = [], set()
     for e in j["members"]:
         code = str(e.get("code", ""))
         name = str(e.get("name", "")).strip()
-        if not CODE_RE.match(code) or code in seen or not NAME_RE.match(name):
+        if not CODE_RE.match(code) or code in seen or code in ended or not NAME_RE.match(name):
             continue
         seen.add(code)
         en = str(e.get("en", "")).strip()
@@ -232,6 +259,11 @@ def main():
             path = os.path.join(ROOT, "m", c.lower(), "index.html")
             if os.path.isfile(path) and 'name="kaiec-auto"' in open(path, encoding="utf-8").read():
                 write_if(path, GONE_PAGE)
+    # 2026.12.01 위촉 해제(종료)된 위원의 공유 주소(m/코드/)는 빌드가 만든 쪽이어도 /members/ 로 넘기는 빈 쪽으로(이름 · 명함 미리보기가 남지 않게)
+    for c in sorted(ended):
+        path = os.path.join(ROOT, "m", c.lower(), "index.html")
+        if os.path.isfile(path) and 'location.replace("/members/")' not in open(path, encoding="utf-8").read():
+            write_if(path, GONE_PAGE)
     extras()
     print(f"위원 {len(ms)}명 · 바뀐 파일 {len(changed)}개")
     for c in changed[:50]:
