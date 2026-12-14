@@ -45,6 +45,8 @@
 - AI 윤리교육 · AI 리터러시 교육 · 생성형 AI 교육 출강(학교 · 기업 · 공공기관): https://kaiec.kr/lecture/
 - AI 윤리 강사 · AI 윤리 위원 · AI 전문위원 활동: https://kaiec.kr/join/ · https://kaiec.kr/partner/
 - AI 윤리 가이드라인 · AI기본법 · AI 거버넌스 · AI 윤리 사례: https://kaiec.kr/news/
+- AI 윤리 문제 사례 · AI 윤리 쟁점 · AI 윤리 토론 · 보고서 주제: https://kaiec.kr/news/2026-12-13-ai-ethics-issues-cases/
+- AI윤리전문가 되는 법 · 과정 · 교육비 총정리: https://kaiec.kr/news/2026-12-13-ai-ethics-professional-guide/
 
 ## AI윤리전문가(AIEP) 양성과정
 - [과정 안내](https://kaiec.kr/expert/): 위원회 표준교재 등 학습자료 5종, AIEP 영상관, 온라인 이수 평가, AI Ethics Professional (AIEP) 증서와 공식 등록부 등재, 전 과정 온라인
@@ -68,6 +70,7 @@
 - [AI 윤리교육 출강 · 강의 신청](https://kaiec.kr/lecture/): 학교 · 기업 · 공공기관 맞춤 출강(딥페이크 예방, 생성형 AI 바른 활용, 개인정보 · 저작권, 연구윤리, AI기본법)
 
 ## 주요 칼럼 · 소식
+- [AI 윤리 문제 사례 10가지](https://kaiec.kr/news/2026-12-13-ai-ethics-issues-cases/): 딥페이크 · 개인정보(이루다) · 알고리즘 편향(채용 AI · COMPAS) · AI 환각(가짜 판례) · 기밀 유출 · 저작권 · 자율주행 책임 · 학업 부정 실제 사건과 인공지능 윤리기준 10대 요건, AI 윤리 토론 · 보고서 주제
 - [AI 자격증 고르기 전에 꼭 확인할 5가지](https://kaiec.kr/news/2026-11-25-ai-certificate-checklist/): 국가기술자격 · 국가공인 민간자격 · 민간자격 · 기업 인증 · 교육과정 이수의 차이, 조회 방법, 결제 전 확인할 것
 - [AI 윤리 교육, 무엇을 가르쳐야 할까](https://kaiec.kr/news/2026-11-25-ai-ethics-education-guide/): 학교 · 기관 생성형 AI 교육에 담아야 할 여섯 가지 주제와 준비 순서
 - [취업 준비생의 AI 스펙](https://kaiec.kr/news/2026-11-25-job-seeker-ai-spec/): 채용 담당자가 AI 역량을 가늠하는 세 가지 질문과 이력서 · 면접에서 보여 주는 법
@@ -86,7 +89,10 @@
 - [AI 유사도 검사란?](https://kaiec.kr/news/2026-08-21-ai-similarity-check-guide/): AI 유사도 검사와 표절검사의 차이, 제출 전에 확인할 것
 - [2026 대학가 AI 정책의 방향](https://kaiec.kr/news/2026-07-28-university-ai-policy-2026/): 생성형 AI 전면 금지에서 조건부 허용 · 표기 의무로
 - [AI윤리전문가(AIEP)란 누구인가](https://kaiec.kr/news/2026-09-11-ai-ethics-expert-intro/): 하는 일, 지금 주목받는 이유, 필요한 역량, 되는 법
+- [AI윤리전문가(AIEP) 총정리](https://kaiec.kr/news/2026-12-13-ai-ethics-professional-guide/): 대상 · 갖추는 AI 역량 · 과정 구성 · 교육비 · 증서와 공식 등록 · 활용법, 자격증과의 차이
+- [「모두를 위한 AI 기본사회 정책세미나」 참여](https://kaiec.kr/news/2026-12-12-ai-basic-society-policy-seminar/): 과학기술정보통신부 · 정보통신정책연구원 정책세미나(2026.12.21), 조현석 대외협력실장 · 임형택 학술고문 참석, AI 접근권과 AI 윤리
 - [초대 교육위원장 이세라 위원 임명](https://kaiec.kr/news/2026-12-14-education-chair-appointment/): 2026년 12월 14일부, 위원회 AI 윤리교육 총괄
+- [신규 공식 파트너 한국휴머나이저](https://kaiec.kr/news/2026-12-09-official-partner-humanizer/): 논문 · 과제 · 자기소개서 제출 전 확인 습관, 한국어 AI 휴머나이징, 색인 · SEO · GEO · AEO
 - [신규 공식 파트너 카피휴먼(CopyHuman)](https://kaiec.kr/news/2026-12-01-official-partner-copyhuman/): 제출 전 AI 점검 습관과 문장별 AI 작성률 검사
 - [신규 공식 파트너 AIMarker(에이아이마커)](https://kaiec.kr/news/2026-11-23-official-partner-aimarker/): 기업 · 브랜드를 위한 AI 마킹, 개인을 위한 AI 작성률 검사와 AI 휴머나이징
 
